@@ -73,6 +73,20 @@ ul.sl li{grid-template-columns:64px minmax(0,1fr) auto}
 .budget tr.tot td{border-bottom:0;font-size:22px;font-weight:900;padding-top:16px}
 .budget tr.tot td+td{color:var(--red)}
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr)}ul.sl li{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}}
+.car{margin-top:14px;max-width:640px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;scrollbar-width:none;background:var(--pale)}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start}
+.track img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--pale)}
+.track figcaption{padding:8px 12px;font-size:13px;color:var(--soft)}
+.track figcaption b{color:var(--ink);font-size:14px;margin-right:6px}
+.track figcaption a{color:var(--soft)}
+.cbtn{display:flex;align-items:center;gap:12px;margin-top:8px}
+.cbtn button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.cbtn button:focus-visible,.track:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cnt{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+@media print{.car{display:none}}
+@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 @media print{.tabs{display:none}.band{padding:18px 24px}.day{break-inside:avoid}header,.route,.notes{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ver{break-before:page}.ver:first-of-type{break-before:auto}}
 /* notes */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px}
@@ -121,12 +135,67 @@ ul.sl li{grid-template-columns:64px minmax(0,1fr) auto}
   </ul></div>
  </div>
  <p style="margin:22px 0 0;font-size:17px"><b>Une idée, une envie, un changement ?</b> Envoie-la sur Discord, et le calendrier sera mis à jour. <a href="voyage-japon-2027.pdf" style="color:var(--red);font-weight:700">Télécharger le PDF</a></p>
- <p class="small">Prix par personne, relevés en 2026 et convertis à 1 € = 174 ¥ (taux de fin novembre 2026). Ils peuvent bouger d'ici septembre 2027 : plusieurs sites (teamLab, aquarium Kaiyukan, Shibuya Sky) ont des prix qui varient selon le jour et l'heure. Les repas ordinaires ne sont pas détaillés : ils sont dans le budget repas de 35 € par jour. Les extras de viande ou de poisson pour toi (bœuf de Kobe, bol de fruits de mer…) ne sont pas comptés : prévois 20 à 40 € de plus si tu en prends.</p>
+ <p class="small">Photos : Wikimedia Commons, auteurs et licences sous chaque photo. Prix par personne, relevés en 2026 et convertis à 1 € = 174 ¥ (taux de fin novembre 2026). Ils peuvent bouger d'ici septembre 2027 : plusieurs sites (teamLab, aquarium Kaiyukan, Shibuya Sky) ont des prix qui varient selon le jour et l'heure. Les repas ordinaires ne sont pas détaillés : ils sont dans le budget repas de 35 € par jour. Les extras de viande ou de poisson pour toi (bœuf de Kobe, bol de fruits de mer…) ne sont pas comptés : prévois 20 à 40 € de plus si tu en prends.</p>
 </div></section>
 
 <script>
 {
 const RATE=174;
+const PH={
+sensoji:['Temple Senso-ji',[['Senso-ji Temple @ Asakusa (14019477806).jpg','Guilhem Vellut','CC BY 2.0'],['Senso-ji Temple @ Asakusa (13824525803).jpg','Guilhem Vellut','CC BY 2.0'],['Senso-ji in the evening @ Asakusa (13824494223).jpg','Guilhem Vellut','CC BY 2.0']]],
+yanaka:['Yanaka',[['Yanaka Ginza 2.jpg','Christophe95','CC BY-SA 4.0'],['Yanaka Ginza, Yanaka (53417016334).jpg','Stephen Kelly','CC BY 2.0'],['Yanaka Ginza (53149155977).jpg','Dick Thomas Johnson','CC BY 2.0']]],
+hamarikyu:['Jardin Hama-rikyu',[['HamaRikyuTeaHouse.jpg','JohnnyOneSpeed','CC BY-SA 3.0'],['Hamarikyu garden 110925 1.jpg','Ulf Klingström','CC0'],['Nakajima-no-ochaya 110925 1.jpg','Ulf Klingström','CC0']]],
+shibuya:['Carrefour de Shibuya',[['Tokyo Shibuya Scramble Crossing 2018-10-09.jpg','Benh LIEU SONG','CC BY-SA 2.0'],['Shibuya Crossing, Aerial.jpg','David Kernan','CC BY 4.0'],['Shibuya Scramble crossing.jpg','Syced','CC0']]],
+shibuyasky:['Shibuya Sky',[['Tokyo Tower and Skyscrapers from Shibuya Sky Observation Deck (53416648661).jpg','Stephen Kelly','CC BY 2.0'],['Shibuya Sky Observation Deck (53415730632).jpg','Stephen Kelly','CC BY 2.0'],['Shibuya Scramble Square - SHIBUYA SKY 10.jpg','Kakidai','CC BY-SA 4.0']]],
+kamakura:['Grand Bouddha de Kamakura',[['The Great Buddha of Kamakura.jpg','Alexandar Vujadinovic','CC BY-SA 4.0'],['The Great Buddha of Kōtoku-in (Kamakura Daibutsu).jpg','Dandy1022','CC BY-SA 3.0'],['Le Grand Bouddha du Kotoku-in (Kamakura, Japon) (42096289494).jpg','Jean-Pierre Dalbéra','CC BY 2.0']]],
+hakone:['Lac Ashi, Hakone',[['LakeAshi and MtFuji Hakone.JPG','Kentagon','CC BY-SA 4.0'],['A view of Lake Ashi with Peace Torii gate, Hakone, Japan1.jpg','Joli Rumi','CC BY-SA 4.0'],['Hakone Ashi Lake Torii.jpg','guiadejapon.es','CC BY-SA 4.0']]],
+owakudani:['Owakudani',[['Mount Myojingatake and Owakudani Station from Owakudani Valley.JPG','そらみみ','CC BY-SA 3.0'],['Owakudani Valley near Owakudani Station.JPG','そらみみ','CC BY-SA 3.0']]],
+fushimi:['Fushimi Inari',[['Torii path with lantern at Fushimi Inari Taisha Shrine, Kyoto, Japan.jpg','Basile Morin','CC BY-SA 4.0'],['Double torii path at Fushimi Inari Taisha Shrine, Kyoto, Japan.jpg','Basile Morin','CC BY-SA 4.0'],['KyotoFushimiInariLarge.jpg','Paul Vlaar','CC BY-SA 3.0']]],
+kiyomizu:['Kiyomizu-dera',[['Kiyomizu-dera, Kyoto, November 2016 -01.jpg','Martin Falbisoner','CC BY-SA 4.0'],['Kiyomizu-dera, Kyoto, November 2016 -06.jpg','Martin Falbisoner','CC BY-SA 4.0'],['Kiyomizu-dera, Kyoto, November 2016 -02.jpg','Martin Falbisoner','CC BY-SA 4.0']]],
+arashiyama:['Bambouseraie d\'Arashiyama',[['Bamboo Forest, Arashiyama, Kyoto, Japan.jpg','Basile Morin','CC BY-SA 4.0'],['Arashiyama-Bamboo-Grove-Sunset.jpg','Bjørn Christian Tørrissen','CC BY-SA 4.0'],['Arashiyama Bamboo Grove (Unsplash).jpg','Erol Ahmed','CC0']]],
+shojin:['Shojin ryori',[['Fukuchiin shojin ryori appetizer.jpg','Jpatokal','CC BY-SA 4.0'],['Shojin ryori ryuanji.jpg','Ph0kin','Domaine public'],['Menu simple de shojin ryori.jpg','Mimissu','CC BY-SA 4.0']]],
+kinkakuji:['Kinkaku-ji, le Pavillon d\'or',[['Water reflection of Kinkaku-ji Temple a sunny day, Kyoto, Japan.jpg','Basile Morin','CC BY-SA 4.0'],['Golden Pavilion Kinkaku-ji 2024.jpg','Nacaru','CC BY-SA 4.0'],['Water reflection of Kinkaku-ji Temple trees and clouds under blue sky in Kyoto Japan.jpg','Basile Morin','CC BY-SA 4.0']]],
+nara:['Les daims de Nara',[['2008-10-11 deer near a stand selling deer cookies in Nara.jpg','merec0','CC BY 2.0'],['Shika senbei 2017.jpg','TR15336300101','CC BY-SA 4.0'],['Shikasenbei.jpg','jerrylai0208','CC BY-SA 2.0']]],
+todaiji:['Todai-ji',[['Tōdai-ji Daibutsuden, June 2019.jpg','Cun Cun','CC BY-SA 4.0'],['Todai-ji Daibutsuden front view in 2011.jpg','ONO Masanobu','CC0'],['Nara Todai-ji Daibutsuden Interior Daibutsu 05.jpg','Zairon','CC BY 4.0']]],
+osakacastle:['Château d\'Osaka',[['Osaka Castle 02bs3200.jpg','663highland','CC BY 2.5'],['Osaka castle 7.jpg','Syced','CC0'],['Osaka castle 5.jpg','Syced','CC0']]],
+dotonbori:['Dotonbori',[['Osaka Dotonbori Canal.jpg','32linesky','CC BY-SA 4.0'],['Dotonbori Street, Osaka Prefecture; November 2013 (03).jpg','chee.hong','CC BY 2.0'],['Dotonbori Street, Osaka Prefecture; November 2013 (05).jpg','chee.hong','CC BY 2.0']]],
+kaiyukan:['Aquarium Kaiyukan',[['Kaiyukan Manta and Whale shark.JPG','SR EXR','CC0'],['Whale-shark kayukan01.JPG','Glaoadare','CC BY-SA 3.0'],['Star attraction of Osaka Aquarium Kaiyukan (6453172935).jpg','Maarten Heerlien','CC BY 2.0']]],
+umeda:['Umeda Sky Building',[['Umeda Sky Building, Osaka, November 2016 -02.jpg','Martin Falbisoner','CC BY-SA 4.0'],['Osaka Japan from Kuchu Teien (Floating Garden) atop Umeda Sky building by Don Ramey Logan.jpg','Don Ramey Logan','CC BY 4.0'],['Umeda Sky Building, Osaka, November 2016 -01.jpg','Martin Falbisoner','CC BY-SA 4.0']]],
+nikko:['Toshogu de Nikko',[['Kamijinko, Tōshō-gū, Nikko, Southwest view 20190423 1.jpg','DXR','CC BY-SA 4.0'],['The Three Wise Monkeys, Nikkō Tōshō-gū; April 2018.jpg','Ray in Manila','CC BY 2.0'],['Nakajinko, Tōshō-gū, Nikko, South view 20190423 1.jpg','DXR','CC BY-SA 4.0']]],
+takayama:['Takayama',[['071124 Sanmachi Takayama Japan01s3.jpg','663highland','CC BY-SA 4.0'],['Sanmachi Takayama06ds3872.jpg','663highland','CC BY 2.5'],['Sanmachi Takayama03ds3200.jpg','663highland','CC BY 2.5']]],
+shirakawa:['Shirakawa-go',[['Ogimachi Village-02.jpg','Bernard Gagnon','CC BY-SA 3.0'],['Ogi Shirakawa-gō, Gifu, Japan.jpg','663highland','CC BY 2.5'],['Overview of Ogimachi, Shirakawa, from the Ogimachi Castle observation point.jpg','DimiTalen','CC0']]],
+kenrokuen:['Kenroku-en',[['20190705 Kenroku-en-7.jpg','Balon Greyjoy','CC0'],['20190705 Kenroku-en-5.jpg','Balon Greyjoy','CC0'],['20190705 Kenroku-en-6.jpg','Balon Greyjoy','CC0']]],
+higashichaya:['Higashi Chaya',[['Higashi Chaya district, Kanazawa (3809893551).jpg','Andrea Schaffer','CC BY 2.0'],['Higashi Chaya District of Kanazawa - panoramio.jpg','AudaCity3371','CC BY-SA 3.0'],['Higashi Chaya District, Kanazawa - Jul 19, 2011.jpg','ajari','CC BY 2.0']]],
+peace:['Mémorial de la Paix, Hiroshima',[['Hiroshima Peace Memorial (Genbaku Dome), 20240817 0823 4200.jpg','Jakub Hałun','CC BY 4.0'],['Genbaku Dome04-r.JPG','Oilstreet','CC BY 2.5'],['HiroshimaPeaceMemorialPanorama-2.jpg','Dean S. Pemberton, Torsodog','CC BY-SA 4.0']]],
+miyajima:['Miyajima',[['Itsukushima-jinja torii at sunset, Miyajima, Japan, 20240816 1812 4144.jpg','Jakub Hałun','CC BY 4.0'],['Torii and Itsukushima Shrine.jpg','Bernard Gagnon','CC BY-SA 3.0'],['20181111 Itsukushima Shrine torii-2.jpg','Balon Greyjoy','CC0']]],
+himeji:['Château de Himeji',[['Château de Himeji02.jpg','Bernard Gagnon','CC BY-SA 3.0'],['Himeji Castle, November 2016 -02.jpg','Martin Falbisoner','CC BY-SA 4.0'],['Himeji castle in may 2015.jpg','Nikos Kitsakis','CC BY-SA 4.0']]],
+byodoin:['Byodo-in, Uji',[['Phoenix Hall, Byodo-in, November 2016 -01.jpg','Martin Falbisoner','CC BY-SA 4.0'],['Byodoin Phoenix Hall Uji 2009.jpg','663highland','CC BY 2.5'],['Byōdō-in, Phoenix Hall.jpg','Marco Almbauer','CC0']]]
+};
+const PHDAY={'Jeu 9 sept':['sensoji','yanaka'],'Ven 10 sept':['hamarikyu'],'Sam 11 sept':['shibuya','shibuyasky'],'Dim 12 sept':['kamakura'],
+'Hakone et le ryokan':['hakone','owakudani'],'Fushimi Inari et Kiyomizu':['fushimi','kiyomizu'],'Arashiyama et Pavillon d\'or':['arashiyama','shojin','kinkakuji'],'Nara':['nara','todaiji'],
+'Arrivée à Osaka':['osakacastle','dotonbori'],'Osaka':['kaiyukan','umeda'],'Nikko':['nikko'],'Vers les Alpes japonaises':['takayama'],'Shirakawa-go':['shirakawa'],'Kanazawa':['kenrokuen','higashichaya'],
+'Hiroshima':['peace'],'Miyajima':['miyajima'],'Himeji et Kobe':['himeji'],'Uji, la ville du matcha':['byodoin']};
+const img=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=960';
+const page=f=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.replace(/ /g,'_'));
+let carN=0;
+function carousel(d){
+ const keys=PHDAY[d.t]||PHDAY[d.d];
+ if(!keys)return '';
+ const items=keys.flatMap(k=>PH[k][1].map(p=>({n:PH[k][0],f:p[0],a:p[1],l:p[2]})));
+ const id='car'+(carN++);
+ return `<div class="car" id="${id}"><div class="track" tabindex="0" aria-label="Photos">${items.map((it,i)=>`<figure><img loading="lazy" src="${img(it.f)}" alt="${it.n}"><figcaption><b>${it.n}</b> <a href="${page(it.f)}" target="_blank" rel="noopener">Photo : ${it.a}, ${it.l}</a></figcaption></figure>`).join('')}</div><div class="cbtn"><button type="button" data-d="-1" aria-label="Photo précédente">‹</button><span class="cnt">1 / ${items.length}</span><button type="button" data-d="1" aria-label="Photo suivante">›</button></div></div>`;
+}
+function bindCars(){
+ document.querySelectorAll('.car').forEach(c=>{
+  const t=c.querySelector('.track'),cnt=c.querySelector('.cnt'),n=t.children.length;
+  const cur=()=>Math.round(t.scrollLeft/t.clientWidth);
+  const go=d=>{const i=Math.max(0,Math.min(n-1,cur()+d));t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})};
+  c.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+  t.addEventListener('scroll',()=>{cnt.textContent=(cur()+1)+' / '+n},{passive:true});
+ });
+}
+
 // [heure, texte, prix (nombre = yens par personne, 'e45' = euros), réserver?]
 const R='bk';
 const common=[
@@ -201,19 +270,19 @@ function view(k){
  const v=V[k],b=budget(v);
  const days=v.days.map((d,i)=>{
   const tot=d.s.reduce((a,s)=>{const e=eur(s[2]);return a+(e&&typeof s[2]!=='string'?e:0)},0);
-  return `<article class="day"><div class="dh"><div class="n">Jour ${i+1}</div><div class="d">${d.d}</div><div class="c">${d.c}</div>${d.h?'<span class="tag h">Férié au Japon</span>':''}</div><div><p class="dt">${d.t}</p><ul class="sl">${d.s.map(s=>`<li class="${s[3]||''}"><time>${s[0]}</time><span>${s[1]}</span>${priceCell(s[2])}</li>`).join('')}</ul>${tot>0?`<div class="sub"><span>Activités et transports du jour</span><b>~${fmt(tot)}</b></div>`:''}</div></article>`}).join('');
+  return `<article class="day"><div class="dh"><div class="n">Jour ${i+1}</div><div class="d">${d.d}</div><div class="c">${d.c}</div>${d.h?'<span class="tag h">Férié au Japon</span>':''}</div><div><p class="dt">${d.t}</p><ul class="sl">${d.s.map(s=>`<li class="${s[3]||''}"><time>${s[0]}</time><span>${s[1]}</span>${priceCell(s[2])}</li>`).join('')}</ul>${tot>0?`<div class="sub"><span>Activités et transports du jour</span><b>~${fmt(tot)}</b></div>`:''}${carousel(d)}</div></article>`}).join('');
  return `<div class="ver" id="v-${k}">
  <section class="band route"><div class="wrap"><h2>${v.name}, ${v.sub} : le trajet et les nuits</h2><div class="line">${v.line.map(l=>`<div class="stop" style="flex:1 1 0"><span class="dot"></span><span><b>${l[0]}</b><small>${l[1]} nuit${l[1]>1?'s':''}</small></span></div>`).join('')}</div></div></section>
  <section class="band budget"><div class="wrap"><h2 style="font-size:22px;margin:0 0 14px">Budget par personne</h2><table><tbody>${b.rows.map(r=>`<tr><td>${r[0]}${r[1]?`<small>${r[1]}</small>`:''}</td><td>${fmt(r[2])}</td></tr>`).join('')}<tr class="tot"><td>Total par personne</td><td>~${fmt(Math.round(b.total/10)*10)}</td></tr><tr><td>Pour vous deux</td><td>~${fmt(Math.round(b.total/10)*20)}</td></tr></tbody></table></div></section>
  <section class="band days"><div class="wrap"><h2>Le calendrier, prix par personne</h2>${days}</div></section></div>`;
 }
-window.renderAll=()=>{document.getElementById('views').innerHTML=Object.keys(V).map(view).join('');document.getElementById('facts').innerHTML=''};
+window.renderAll=()=>{document.getElementById('views').innerHTML=Object.keys(V).map(view).join('');bindCars();document.getElementById('facts').innerHTML=''};
 window.__V=V;window.__budget=budget;
 function show(k){
  if(!V[k])k='deux-semaines';const v=V[k],b=budget(v);
  document.querySelectorAll('.tabs button').forEach(bt=>bt.setAttribute('aria-selected',bt.dataset.k===k));
  document.getElementById('facts').innerHTML=[[v.days.length+' jours',v.sub],[v.line.reduce((a,l)=>a+l[1],0)+' nuits','sur place'],['~'+fmt(Math.round(b.total/10)*10),'par personne, tout compris']].map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');
- document.getElementById('views').innerHTML=view(k);
+ document.getElementById('views').innerHTML=view(k);bindCars();
 }
 document.querySelectorAll('.tabs button').forEach(bt=>bt.addEventListener('click',()=>{location.hash=bt.dataset.k}));
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
