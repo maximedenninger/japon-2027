@@ -107,6 +107,12 @@ ul.sl li{grid-template-columns:64px minmax(0,1fr) auto}
    <li>C'est encore la saison des typhons : prenez une assurance voyage qui couvre les retards et annulations.</li>
    <li>Il fait souvent 28-30 °C début septembre : pauses clim' dans les konbini et gourde.</li>
   </ul></div>
+  <div><h3>Manger végétarien (pour elle)</h3><ul>
+   <li>Le dashi (bouillon de poisson) est partout, même dans les plats de légumes : demander « niku to sakana nashi de onegaishimasu » (sans viande ni poisson).</li>
+   <li>Appli HappyCow pour trouver les restaurants végétariens autour de vous.</li>
+   <li>Shojin ryori (cuisine des temples) à Kyoto : 100 % végétarien et délicieux.</li>
+   <li>Konbini : onigiri umeboshi (prune salée), salades, fruits. Vérifiez quand même les ingrédients, le poisson se cache souvent dans les sauces.</li>
+  </ul></div>
   <div><h3>Astuces budget</h3><ul>
    <li>Envoyez la grosse valise d'un hôtel à l'autre (takkyubin, ~2 000 ¥) et voyagez léger dans les trains.</li>
    <li>Carte Suica dans le téléphone pour métro, bus et konbini.</li>
@@ -115,7 +121,7 @@ ul.sl li{grid-template-columns:64px minmax(0,1fr) auto}
   </ul></div>
  </div>
  <p style="margin:22px 0 0;font-size:17px"><b>Une idée, une envie, un changement ?</b> Envoie-la sur Discord, et le calendrier sera mis à jour. <a href="voyage-japon-2027.pdf" style="color:var(--red);font-weight:700">Télécharger le PDF</a></p>
- <p class="small">Prix par personne, relevés en 2026 et convertis à 1 € = 174 ¥ (taux de fin novembre 2026). Ils peuvent bouger d'ici septembre 2027 : plusieurs sites (teamLab, aquarium Kaiyukan, Shibuya Sky) ont des prix qui varient selon le jour et l'heure. Les repas ordinaires ne sont pas détaillés : ils sont dans le budget repas de 35 € par jour.</p>
+ <p class="small">Prix par personne, relevés en 2026 et convertis à 1 € = 174 ¥ (taux de fin novembre 2026). Ils peuvent bouger d'ici septembre 2027 : plusieurs sites (teamLab, aquarium Kaiyukan, Shibuya Sky) ont des prix qui varient selon le jour et l'heure. Les repas ordinaires ne sont pas détaillés : ils sont dans le budget repas de 35 € par jour. Les extras de viande ou de poisson pour toi (bœuf de Kobe, bol de fruits de mer…) ne sont pas comptés : prévois 20 à 40 € de plus si tu en prends.</p>
 </div></section>
 
 <script>
@@ -125,17 +131,17 @@ const RATE=174;
 const R='bk';
 const common=[
  {d:'Mar 7 sept',c:'Montpellier → Paris → vol',t:'Départ',s:[['07:00','TGV Montpellier → Paris (~3h30)','e45'],['13:00','Arrivée à Roissy-CDG, enregistrement'],['16:00','Vol aller-retour Paris → Tokyo, retour depuis Osaka, 1 escale','e1100',R]]},
- {d:'Mer 8 sept',c:'Tokyo',t:'Arrivée à Tokyo',s:[['17:00','Atterrissage à Haneda, train jusqu\'à Shinjuku (Suica dans le téléphone)',600],['18:30','Hôtel à Shinjuku, douche'],['20:00','Ramen puis balade à Omoide Yokocho et Kabukicho, dodo tôt']]},
- {d:'Jeu 9 sept',c:'Tokyo',t:'Asakusa, Ueno, Yanaka',s:[['08:00','Temple Senso-ji avant la foule, rue Nakamise',0],['11:00','Parc d\'Ueno et marché Ameyoko (déjeuner)',0],['14:30','Quartier de Yanaka : vieux Tokyo, ruelles et petits cafés',0],['17:30','Balade le long de la Sumida, vue sur la Skytree au coucher du soleil',0],['19:30','Dîner en izakaya']]},
- {d:'Ven 10 sept',c:'Tokyo',t:'Tsukiji, teamLab, Odaiba',s:[['08:00','Marché extérieur de Tsukiji, petit-déj sushi'],['10:30','teamLab Planets (~2h)',3800,R],['14:00','Odaiba : Gundam géant, Rainbow Bridge (train Yurikamome)',800],['18:30','Ginza et les petits bars sous les voies de Yurakucho',0]]},
+ {d:'Mer 8 sept',c:'Tokyo',t:'Arrivée à Tokyo',s:[['17:00','Atterrissage à Haneda, train jusqu\'à Shinjuku (Suica dans le téléphone)',600],['18:30','Hôtel à Shinjuku, douche'],['20:00','Dîner en izakaya à Shinjuku (yakitori pour toi, légumes grillés et tofu pour elle), balade à Omoide Yokocho, dodo tôt']]},
+ {d:'Jeu 9 sept',c:'Tokyo',t:'Asakusa, Ueno, Yanaka',s:[['08:00','Temple Senso-ji avant la foule, rue Nakamise',0],['11:00','Parc d\'Ueno et marché Ameyoko (déjeuner)',0],['14:30','Quartier de Yanaka : vieux Tokyo, ruelles et petits cafés',0],['17:30','Balade le long de la Sumida, vue sur la Skytree au coucher du soleil',0],['19:30','Dîner chez T\'s Tantan à la gare de Tokyo : ramen vegan, bons pour vous deux']]},
+ {d:'Ven 10 sept',c:'Tokyo',t:'Tsukiji, teamLab, Odaiba',s:[['09:00','Jardin Hama-rikyu et matcha dans sa maison de thé au bord de l\'eau',800],['11:00','teamLab Planets (~2h), déjeuner sur place au Vegan Ramen UZU',3800,R],['14:00','Odaiba : Gundam géant, Rainbow Bridge (train Yurikamome)',800],['18:30','Ginza et les petits bars sous les voies de Yurakucho',0]]},
  {d:'Sam 11 sept',c:'Tokyo',t:'Harajuku et Shibuya',s:[['09:00','Sanctuaire Meiji-jingu',0],['11:00','Takeshita-dori et Omotesando',0],['14:00','Carrefour de Shibuya, Miyashita Park et boutiques',0],['17:15','Shibuya Sky au coucher du soleil',3400,R],['20:00','Golden Gai à Shinjuku (un verre + droit d\'entrée)',1500]]},
  {d:'Dim 12 sept',c:'Excursion',t:'Kamakura et Enoshima',s:[['08:30','Train Shinjuku → Kamakura, aller-retour (~1h)',1900],['10:00','Grand Bouddha et temple Hase-dera',700],['13:00','Street food dans Komachi-dori'],['15:00','Île d\'Enoshima (petit train Enoden + phare) jusqu\'au coucher du soleil',800],['19:30','Retour à Tokyo']]}
 ];
-const hakone={c:'Hakone',t:'Hakone et le ryokan',s:[['09:00','Hakone Freepass 2 jours + Romancecar Shinjuku → Hakone-Yumoto (~1h30)',8300],['11:30','Boucle de Hakone : train de montagne, téléphérique, Owakudani (compris dans le pass)',0],['15:00','Bateau sur le lac Ashi, torii, Fuji si le ciel est dégagé (compris)',0],['17:30','Ryokan : onsen et dîner kaiseki (~115 € par personne, compté dans l\'hébergement)',null,R]]};
-const fushimi={t:'Fushimi Inari et Kiyomizu',s:[['07:00','Fushimi Inari, monter jusqu\'au sommet (~2h)',0],['11:30','Temple Tofuku-ji (pont Tsutenkyo)',600],['14:00','Kiyomizu-dera, ruelles Sannenzaka et Ninenzaka',500],['18:00','Marché Nishiki et dîner']]};
-const arashi={t:'Arashiyama et Pavillon d\'or',s:[['07:30','Bambouseraie d\'Arashiyama avant la foule (train aller-retour)',500],['09:00','Jardin du Tenryu-ji et parc aux singes Iwatayama',1300],['14:00','Kinkaku-ji (Pavillon d\'or) et jardin zen du Ryoan-ji',1100],['19:00','Soirée libre']]};
+const hakone={c:'Hakone',t:'Hakone et le ryokan',s:[['09:00','Hakone Freepass 2 jours + Romancecar Shinjuku → Hakone-Yumoto (~1h30)',8300],['11:30','Boucle de Hakone : train de montagne, téléphérique, Owakudani (compris dans le pass)',0],['15:00','Bateau sur le lac Ashi, torii, Fuji si le ciel est dégagé (compris)',0],['17:30','Ryokan : onsen et dîner kaiseki (classique pour toi, végétarien pour elle : à préciser à la réservation) (~115 € par personne, compté dans l\'hébergement)',null,R]]};
+const fushimi={t:'Fushimi Inari et Kiyomizu',s:[['07:00','Fushimi Inari, monter jusqu\'au sommet (~2h)',0],['11:30','Temple Tofuku-ji (pont Tsutenkyo)',600],['14:00','Kiyomizu-dera, ruelles Sannenzaka et Ninenzaka',500],['18:00','Marché Nishiki (tofu, yuba, légumes marinés) et dîner']]};
+const arashi={t:'Arashiyama et Pavillon d\'or',s:[['07:30','Bambouseraie d\'Arashiyama avant la foule (train aller-retour)',500],['09:00','Jardin du Tenryu-ji et parc aux singes Iwatayama',1300],['12:00','Déjeuner shojin ryori (cuisine bouddhiste végétarienne) au Shigetsu, dans le Tenryu-ji',3500,R],['14:00','Kinkaku-ji (Pavillon d\'or) et jardin zen du Ryoan-ji',1100],['19:00','Soirée libre']]};
 const nara=f=>({c:'Excursion',t:'Nara',s:[['09:00','Train '+f+' → Nara, aller-retour (~45 min)',f==='Osaka'?1400:1440],['10:00','Parc aux daims et Todai-ji (grand Bouddha)',800],['13:30','Sanctuaire Kasuga Taisha et vieux quartier Naramachi',700],['18:30',f==='Osaka'?'Retour à Osaka, dîner à Namba':'Retour à Kyoto, dîner']]});
-const kyotoIn=(f,p)=>({c:'Kyoto',t:'Arrivée à Kyoto',s:[['09:30',f,p],['14:00','Hôtel puis Higashiyama : sanctuaire Yasaka, Gion',0],['18:30','Dîner dans la ruelle de Pontocho']]});
+const kyotoIn=(f,p)=>({c:'Kyoto',t:'Arrivée à Kyoto',s:[['09:30',f,p],['14:00','Hôtel puis Higashiyama : sanctuaire Yasaka, Gion',0],['18:30','Dîner yudofu (tofu chaud, spécialité de Kyoto) vers Pontocho']]});
 
 const V={
  'deux-semaines':{
@@ -146,9 +152,9 @@ const V={
    {d:'Mar 14 sept',...kyotoIn('Bus vers Odawara (compris dans le pass) puis Shinkansen → Kyoto (~2h)',12000)},
    {d:'Mer 15 sept',c:'Kyoto',...fushimi},
    {d:'Jeu 16 sept',c:'Kyoto',...arashi},
-   {d:'Ven 17 sept',c:'Osaka',t:'Arrivée à Osaka',s:[['09:30','Train Kyoto → Osaka (~30 min), bagages à l\'hôtel',580],['11:00','Château d\'Osaka et son parc',1200],['13:30','Marché Kuromon (déjeuner)'],['18:00','Dotonbori : takoyaki, okonomiyaki, néons',0]]},
+   {d:'Ven 17 sept',c:'Osaka',t:'Arrivée à Osaka',s:[['09:30','Train Kyoto → Osaka (~30 min), bagages à l\'hôtel',580],['11:00','Château d\'Osaka et son parc',1200],['13:30','Marché Kuromon (déjeuner)'],['18:00','Dotonbori et ses néons : takoyaki pour toi, okonomiyaki sans viande ni fruits de mer pour elle',0]]},
    {d:'Sam 18 sept',...nara('Osaka')},
-   {d:'Dim 19 sept',c:'Osaka',t:'Osaka',s:[['10:00','Aquarium Kaiyukan (requin-baleine) et grande roue de Tempozan',3800,R],['14:00','Shinsekai et tour Tsutenkaku, kushikatsu',1200],['17:30','Umeda Sky Building au coucher du soleil',2000]]},
+   {d:'Dim 19 sept',c:'Osaka',t:'Osaka',s:[['10:00','Aquarium Kaiyukan (requin-baleine) et grande roue de Tempozan',3800,R],['14:00','Shinsekai et tour Tsutenkaku, kushikatsu (brochettes frites, il y en a aux légumes pour elle)',1200],['17:30','Umeda Sky Building au coucher du soleil',2000]]},
    {d:'Lun 20 sept',c:'Osaka → avion',t:'Dernier jour',h:1,s:[['10:00','Derniers souvenirs (Don Quijote, Shinsaibashi)'],['17:00','Train Haruka → aéroport du Kansai (~50 min)',1800],['22:00','Vol retour avec 1 escale (compris dans l\'aller-retour)']]},
    {d:'Mar 21 sept',c:'Paris → Montpellier',t:'Retour',s:[['10:00','Arrivée à Paris'],['13:00','TGV Paris → Montpellier, arrivée vers 17:00','e45']]}
   ]},
@@ -158,18 +164,18 @@ const V={
   days:[...common,
    {d:'Lun 13 sept',c:'Excursion',t:'Nikko',s:[['08:00','Train Asakusa → Nikko, aller-retour (~2h)',2800],['10:30','Sanctuaire Toshogu et pont Shinkyo',1600],['14:00','Cascade de Kegon et lac Chuzenji (bus + ascenseur)',2900],['19:30','Retour à Tokyo']]},
    {d:'Mar 14 sept',...hakone},
-   {d:'Mer 15 sept',c:'Takayama',t:'Vers les Alpes japonaises',s:[['09:30','Odawara → Nagoya en Shinkansen (~1h10)',8800],['12:30','Train Hida Nagoya → Takayama (~2h30)',6100],['16:00','Vieille ville de Sanmachi',0],['19:00','Dîner bœuf de Hida (en plus du budget repas)',3000]]},
-   {d:'Jeu 16 sept',c:'Kanazawa',t:'Shirakawa-go',s:[['07:30','Marché matinal de Miyagawa',0],['09:50','Bus → Shirakawa-go (~50 min)',2800,R],['10:45','Village aux toits de chaume, maison Wada, point de vue Shiroyama',400],['15:00','Bus → Kanazawa (~1h15)',2800,R],['19:00','Dîner sushi']]},
-   {d:'Ven 17 sept',c:'Kanazawa',t:'Kanazawa',s:[['08:00','Bol de fruits de mer au marché Omicho (en plus du budget repas)',3000],['09:30','Jardin Kenroku-en et parc du château',320],['13:00','Quartier des geishas Higashi Chaya',0],['15:30','Musée d\'art du 21e siècle (la piscine)',1400]]},
+   {d:'Mer 15 sept',c:'Takayama',t:'Vers les Alpes japonaises',s:[['09:30','Odawara → Nagoya en Shinkansen (~1h10)',8800],['12:30','Train Hida Nagoya → Takayama (~2h30)',6100],['16:00','Vieille ville de Sanmachi : sushi de bœuf de Hida pour toi, dango grillés pour vous deux',0],['19:00','Dîner soba et légumes de montagne (sansai)']]},
+   {d:'Jeu 16 sept',c:'Kanazawa',t:'Shirakawa-go',s:[['07:30','Marché matinal de Miyagawa',0],['09:50','Bus → Shirakawa-go (~50 min)',2800,R],['10:45','Village aux toits de chaume, maison Wada, point de vue Shiroyama',400],['15:00','Bus → Kanazawa (~1h15)',2800,R],['19:00','Dîner sushi (makis concombre, avocat ou légumes pour elle)']]},
+   {d:'Ven 17 sept',c:'Kanazawa',t:'Kanazawa',s:[['08:30','Marché Omicho : bol de fruits de mer pour toi si tu en as envie, fruits et café pour elle'],['09:30','Jardin Kenroku-en et parc du château',320],['12:00','Déjeuner autour du fu (gluten de blé), spécialité végétale de Kanazawa',1800],['13:00','Quartier des geishas Higashi Chaya',0],['15:30','Musée d\'art du 21e siècle (la piscine)',1400]]},
    {d:'Sam 18 sept',...kyotoIn('Kanazawa → Tsuruga → Kyoto en train (~2h15)',8000)},
    {d:'Dim 19 sept',c:'Kyoto',...fushimi},
    {d:'Lun 20 sept',c:'Kyoto',h:1,...arashi},
    {d:'Mar 21 sept',...nara('Kyoto')},
-   {d:'Mer 22 sept',c:'Hiroshima',t:'Hiroshima',s:[['09:00','Shinkansen Kyoto → Hiroshima (~1h45)',11500],['12:00','Okonomiyaki à Okonomimura'],['13:30','Parc du Mémorial de la Paix, musée et Dôme',200],['18:00','Soirée dans Hondori',0]]},
+   {d:'Mer 22 sept',c:'Hiroshima',t:'Hiroshima',s:[['09:00','Shinkansen Kyoto → Hiroshima (~1h45)',11500],['12:00','Okonomiyaki façon Hiroshima à Okonomimura : classique pour toi, sans viande ni fruits de mer pour elle'],['13:30','Parc du Mémorial de la Paix, musée et Dôme',200],['18:00','Soirée dans Hondori',0]]},
    {d:'Jeu 23 sept',c:'Hiroshima',h:1,t:'Miyajima',s:[['08:00','Train + ferry → Miyajima, aller-retour, taxe visiteur (~1h)',1400],['09:30','Sanctuaire Itsukushima et le torii dans l\'eau (vérifier les marées)',300],['11:30','Mont Misen en téléphérique (aller-retour), petite rando',2000],['15:00','Gâteaux momiji manju, retour à Hiroshima']]},
-   {d:'Ven 24 sept',c:'Osaka',t:'Arrivée à Osaka',s:[['10:00','Shinkansen Hiroshima → Osaka (~1h30)',10500],['13:00','Château d\'Osaka et son parc',1200],['18:00','Dotonbori : takoyaki, okonomiyaki, néons',0]]},
+   {d:'Ven 24 sept',c:'Osaka',t:'Arrivée à Osaka',s:[['10:00','Shinkansen Hiroshima → Osaka (~1h30)',10500],['13:00','Château d\'Osaka et son parc',1200],['18:00','Dotonbori et ses néons : takoyaki pour toi, okonomiyaki sans viande ni fruits de mer pour elle',0]]},
    {d:'Sam 25 sept',c:'Osaka',t:'Osaka',s:[['10:00','Aquarium Kaiyukan (requin-baleine) et grande roue de Tempozan',3800,R],['13:30','Marché Kuromon puis Shinsekai',0],['17:30','Umeda Sky Building au coucher du soleil',2000]]},
-   {d:'Dim 26 sept',c:'Excursion',t:'Himeji et Kobe',s:[['08:30','Train Osaka → Himeji (~1h)',1520],['09:30','Château de Himeji, le plus beau du Japon',2500],['13:00','Train → Kobe, déjeuner bœuf de Kobe (en plus du budget repas)',5990],['15:00','Port de Kobe et quartier Kitano',0],['19:00','Retour à Osaka',420]]},
+   {d:'Dim 26 sept',c:'Excursion',t:'Himeji et Kobe',s:[['08:30','Train Osaka → Himeji (~1h)',1520],['09:30','Château de Himeji, le plus beau du Japon',2500],['13:00','Train → Kobe (~20 min), déjeuner : bœuf de Kobe pour toi (plus abordable le midi) ou un café végétarien de Kitano qui vous va à tous les deux',990],['15:00','Port de Kobe et quartier Kitano',0],['19:00','Retour à Osaka',420]]},
    {d:'Lun 27 sept',c:'Excursion',t:'Uji, la ville du matcha',s:[['09:00','Train Osaka → Uji, aller-retour (~1h)',1800],['10:00','Temple Byodo-in (celui de la pièce de 10 yens)',700],['12:30','Dégustation de matcha dans une maison de thé',1500],['17:00','Retour à Osaka, derniers souvenirs à Shinsaibashi, valises']]},
    {d:'Mar 28 sept',c:'Osaka → Montpellier',t:'Retour',s:[['07:00','Train Haruka → aéroport du Kansai',1800],['10:30','Vol retour avec 1 escale (compris dans l\'aller-retour)'],['19:00','Arrivée à Paris, TGV → Montpellier','e45']]}
   ]}
